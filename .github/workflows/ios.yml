@@ -64,7 +64,7 @@ jobs:
         working-directory: ios
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Select Xcode
         id: xcode
@@ -98,7 +98,7 @@ jobs:
       # device, archive: Release archive) so they don't overwrite each other, and
       # the Xcode build is in the key so a new Xcode starts clean.
       - name: Restore build cache
-        uses: irgaly/xcode-cache@v1.9.2
+        uses: irgaly/xcode-cache@4141f139f00e335c6e1031fb93e667181f86146f # v1.9.2
         with:
           key: deriveddata-test-${{ steps.xcode.outputs.build }}-${{ github.sha }}
           restore-keys: deriveddata-test-${{ steps.xcode.outputs.build }}-
@@ -202,7 +202,7 @@ jobs:
           zip -r "$GITHUB_WORKSPACE/Currents-simulator.zip" "Currents.app"
 
       - name: Upload .app artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Currents-simulator
           path: Currents-simulator.zip
@@ -227,7 +227,7 @@ jobs:
 
       - name: Upload build logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: build-logs
           path: |
@@ -278,7 +278,7 @@ jobs:
         working-directory: ios
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Select Xcode
         run: |
@@ -298,7 +298,7 @@ jobs:
           echo "hash=$(awk '/^[^ #]/{p=($0 ~ /^packages:/)} p' project.yml | shasum -a 256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Swift packages
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ios/.spm-cache
           key: spm-${{ runner.os }}-${{ steps.spm-key.outputs.hash }}
@@ -341,7 +341,7 @@ jobs:
           echo "Download **Currents-IPA** to sideload this build." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Currents-IPA
           path: Currents.ipa
@@ -360,7 +360,7 @@ jobs:
         working-directory: ios
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Select Xcode
         run: |
@@ -766,7 +766,7 @@ jobs:
           echo "hash=$(awk '/^[^ #]/{p=($0 ~ /^packages:/)} p' project.yml | shasum -a 256 | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Swift packages
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ios/.spm-cache
           key: spm-${{ runner.os }}-${{ steps.spm-key.outputs.hash }}
@@ -850,7 +850,7 @@ jobs:
 
       - name: Upload IPA artifact
         if: ${{ !cancelled() && steps.archive.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Currents-IPA
           path: Currents.ipa
@@ -864,7 +864,7 @@ jobs:
 
       - name: Upload logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: testflight-logs
           path: |
@@ -882,7 +882,7 @@ jobs:
       contents: write
     steps:
       - name: Download IPA artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: Currents-IPA
 
@@ -891,7 +891,7 @@ jobs:
         run: echo "short=$(echo ${{ github.sha }} | cut -c1-7)" >> "$GITHUB_OUTPUT"
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: build-${{ github.run_number }}
           name: "Build #${{ github.run_number }} (${{ steps.sha.outputs.short }})"
