@@ -1,0 +1,7 @@
+rules:
+  template-injection:
+    # Started by hand only, so their inputs come from someone who can already push here.
+    ignore:
+      - fish-art.yml
+      - fish-model.yml
+      - species-dataset.yml
